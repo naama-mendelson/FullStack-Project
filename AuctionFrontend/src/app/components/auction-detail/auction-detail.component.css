@@ -1,0 +1,12 @@
+.card {
+  border: none;
+  border-radius: 15px;
+}
+.display-4 {
+  letter-spacing: -1px;
+}
+.btn-lg {
+  font-weight: bold;
+  font-size: 1.2rem;
+  border-radius: 10px;
+}

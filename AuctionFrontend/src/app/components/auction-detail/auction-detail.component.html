@@ -1,0 +1,49 @@
+<div class="container mt-5" style="direction: rtl; text-align: right;">
+  <button class="btn btn-outline-secondary mb-4" (click)='goBack()'>🔙 חזרה לרשימה</button>
+
+  <div *ngIf="auction; else notFound" class="card shadow-lg mx-auto" style="max-width: 600px;">
+    <div class="card-header bg-dark text-white text-center py-3">
+      <h3 class="mb-0">{{ auction.itemName }}</h3>
+    </div>
+    
+    <div class="card-body p-4 text-center">
+      <div class="mb-4">
+        <p class="text-muted mb-1">מחיר נוכחי</p>
+        <h1 class="display-4 text-primary fw-bold">{{ auction.currentPrice | currency:'ILS':'symbol':'1.0-0' }}</h1>
+        <p class="badge bg-light text-dark border">מציע אחרון: {{ auction.highBidder || '---' }}</p>
+      </div>
+
+      <hr>
+
+      <div class="row my-4">
+        <div class="col">
+          <p class="mb-1 text-muted">זמן נותר</p>
+          <h3 [class.text-danger]="getRemainingTime(auction.endTime) === 'הסתיים'">
+            ⏱ {{ getRemainingTime(auction.endTime) }}
+          </h3>
+        </div>
+        <div class="col">
+          <p class="mb-1 text-muted">סטטוס</p>
+          <span class="badge p-2 px-3" [ngClass]="auction.isClosed ? 'bg-danger' : 'bg-success'">
+            {{ auction.isClosed ? 'סגור' : 'פעיל' }}
+          </span>
+        </div>
+      </div>
+
+      <div *ngIf="statusMessage" class="alert mb-3" [ngClass]="isError ? 'alert-danger' : 'alert-success'">
+        {{ statusMessage }}
+      </div>
+
+      <button 
+        class="btn btn-primary btn-lg w-100 py-3 shadow" 
+        [disabled]="auction.isClosed || getRemainingTime(auction.endTime) === 'הסתיים'"
+        (click)="submitBid()">
+        הצע {{ auction.currentPrice + 50 }} ₪ עכשיו!
+      </button>
+    </div>
+  </div>
+
+  <ng-template #notFound>
+    <div class="alert alert-warning text-center">טוען נתוני מכירה...</div>
+  </ng-template>
+</div>

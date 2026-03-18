@@ -1,0 +1,61 @@
+<div class="container mt-5" style="direction: rtl; text-align: right;">
+  <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+    <h2 class="display-6">מכירות פומביות פעילות</h2>
+    <div class="text-end">
+      <span class="badge bg-light text-dark border p-2">
+        👤 מחובר כ: <strong>{{ userName }}</strong>
+      </span>
+    </div>
+  </div>
+
+  <div *ngIf="statusMessage" 
+       class="alert shadow-sm position-fixed top-0 start-50 translate-middle-x mt-3" 
+       [ngClass]="isError ? 'alert-danger' : 'alert-success'" 
+       style="z-index: 1050; min-width: 300px; text-align: center;">
+    {{ statusMessage }}
+  </div>
+
+  <div class="card shadow">
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th class="ps-4">מוצר</th>
+            <th>מחיר נוכחי</th>
+            <th>זמן נותר</th>
+            <th>מציע מוביל</th>
+            <th>סטטוס</th>
+            <th class="text-center">פעולה</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of auctions$ | async">
+            <td class="ps-4 align-middle fw-bold">{{ a.itemName }}</td>
+            <td class="align-middle text-primary fw-bold fs-5">
+              {{ a.currentPrice | currency:'ILS':'symbol':'1.0-0' }}
+            </td>
+            <td class="align-middle fw-bold">
+              <span [class.text-danger]="getRemainingTime(a.endTime) === 'הסתיים'">
+                ⏱ {{ getRemainingTime(a.endTime) }}
+              </span>
+            </td>
+            <td class="align-middle text-muted italic">
+              {{ a.highBidder || '---' }}
+            </td>
+            <td class="align-middle">
+              <span class="badge rounded-pill" 
+                    [ngClass]="a.isClosed || getRemainingTime(a.endTime) === 'הסתיים' ? 'bg-danger' : 'bg-success'">
+                {{ a.isClosed || getRemainingTime(a.endTime) === 'הסתיים' ? 'סגור' : 'פעיל' }}
+              </span>
+            </td>
+            <td class="text-center align-middle">
+              <button class="btn btn-info btn-sm text-white px-3" [routerLink]="['/auction', a.id]">
+                👁️ פרטים והצעה
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

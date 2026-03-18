@@ -1,0 +1,34 @@
+.container {
+  max-width: 1000px;
+}
+
+.table th {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.fw-bold {
+  color: #2c3e50;
+}
+
+.badge {
+  font-size: 0.85rem;
+  padding: 0.6em 1.2em;
+}
+
+/* אנימציה עדינה להופעת הודעות */
+.alert {
+  animation: fadeInDown 0.4s ease-out;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
