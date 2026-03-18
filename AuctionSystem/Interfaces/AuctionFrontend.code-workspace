@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "AuctionFrontend",
+			"path": "../../../AuctionFrontend"
+		},
+		{
+			"name": "Naama-Mendelson-Project",
+			"path": "../.."
+		}
+	],
+	"settings": {}
+}

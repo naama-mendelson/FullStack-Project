@@ -1,0 +1,25 @@
+# .NET (Backend)
+[Bb]in/
+[Ob]j/
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+appsettings.Development.json
+# התעלמות מקובץ הנתונים כדי שלא יידרס בטעות
+Data/auctions.json
+
+# Angular (Frontend)
+node_modules/
+dist/
+.angular/
+.vscode/
+.editorconfig
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+
+# OS Files
+.DS_Store
+Thumbs.db
